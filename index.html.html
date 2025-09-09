@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Important Notification</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: black;
+      color: #0ff;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #popup {
+      background: #111;
+      border: 2px solid #0ff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px #0ff;
+    }
+    .btn {
+      background: black;
+      color: #0ff;
+      border: 2px solid #0ff;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #0ff;
+      color: black;
+    }
+    #poemPage {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: #0ff;
+      width: 80%;
+    }
+    #poem {
+      margin-top: 20px;
+      white-space: pre-line;
+      font-size: 20px;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+    }
+    .hearts {
+      margin-top: 30px;
+      font-size: 30px;
+      animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #f0f, 0 0 10px #f0f; }
+      to { text-shadow: 0 0 20px #f0f, 0 0 40px #0ff; }
+    }
+  </style>
+</head>
+<body>
+  <div id="popup">
+    <h2>Only open if you are Anand Sidharth</h2>
+    <button class="btn" onclick="openPoemPage()">Ok, I am him</button>
+    <button class="btn" onclick="exitPage()">No, I am getting out</button>
+  </div>
+
+  <div id="poemPage">
+    <h2>Poem</h2>
+    <div id="poem"></div>
+    <div class="hearts">💖💙💜💖💙💜</div>
+  </div>
+
+  <script>
+    function openPoemPage() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("poemPage").style.display = "block";
+      showPoem();
+    }
+    function showPoem() {
+      let poemText = `‘Love comes quietly,
+finally, drops
+about me, on me,
+in the old ways.
+
+What did I know
+thinking myself
+able to go
+alone all the way.’`;
+      let poemDiv = document.getElementById("poem");
+      poemDiv.innerHTML = "";
+      let i = 0;
+      function typingEffect() {
+        if (i < poemText.length) {
+          poemDiv.innerHTML += poemText.charAt(i);
+          i++;
+          setTimeout(typingEffect, 70);
+        }
+      }
+      typingEffect();
+    }
+    function exitPage() {
+      document.body.innerHTML = "<h1 style='color:#0ff; text-align:center; margin-top:20%;'>Goodbye 👋</h1>";
+    }
+  </script>
+</body>
+</html>`
